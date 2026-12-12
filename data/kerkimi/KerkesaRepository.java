@@ -1,13 +1,9 @@
 package data.kerkimi;
-
 import business.kerkimi.KerkesaPerKthim;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 public class KerkesaRepository {
-
-    private final List<KerkesaPerKthim> kerkesat = new ArrayList<>();
+    private ArrayList<KerkesaPerKthim> kerkesat = new ArrayList<>();
     private int numeruesi = 1;
 
     public void ruaj(KerkesaPerKthim kerkesa) {
@@ -16,14 +12,15 @@ public class KerkesaRepository {
         kerkesat.add(kerkesa);
     }
 
-    public List<KerkesaPerKthim> teGjitha() {
-        return Collections.unmodifiableList(kerkesat);
+    public ArrayList<KerkesaPerKthim> teGjitha() {
+        return kerkesat;
     }
 
     public KerkesaPerKthim gjej(String kodi) {
-        for (KerkesaPerKthim kerkesa : kerkesat) {
-            if (kerkesa.getKodi().equalsIgnoreCase(kodi)) {
-                return kerkesa;
+        for (int i=0; i<kerkesat.size(); i++) {
+            KerkesaPerKthim k=kerkesat.get(i);
+            if (k.getKodi().equals(kodi)) {
+                return k;
             }
         }
         return null;
