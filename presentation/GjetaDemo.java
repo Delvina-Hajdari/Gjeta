@@ -18,5 +18,13 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class GjetaDemo {
+    public static void main(String[] args) {
+        BanoriRepository banoret = new BanoriRepository();
+        RaportimiService raportimi = new RaportimiService(new RaportimiRepository());
+        KerkimiService kerkimi = new KerkimiService(raportimi, new KerkesaRepository());
+        Autentifikimi autentifikimi = new Autentifikimi(banoret);
 
+        Banori delvina = autentifikimi.regjistro("Delvina", "Hajdari", "delvina@arberia.ks", "044111111");
+        Banori aurora = autentifikimi.regjistro("Aurora", "Studente", "aurora@arberia.ks", "044222222");
+    }
 }
