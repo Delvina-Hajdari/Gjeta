@@ -5,7 +5,7 @@ import business.kerkimi.KerkimiService;
 import business.perbashket.Banori;
 import business.perbashket.GabimGjeta;
 import business.raportimi.Raportimi;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class KerkimiEkrani {
@@ -73,29 +73,25 @@ public class KerkimiEkrani {
         System.out.print("Vendndodhja (bosh nëse s'ka): ");
         String vendi = lexuesi.nextLine();
         System.out.print("Lloji humbur/gjetur (bosh për të dyja): ");
-        // shkronjat e vogla, sepse shërbimi përdor equals
+
         String lloji = lexuesi.nextLine().trim().toLowerCase();
-        ArrayList<Raportimi> rezultati = sherbimi.kerko(emri, kategoria, vendi, lloji);
+        List<Raportimi> rezultati = sherbimi.kerko(emri, kategoria, vendi, lloji);
         if (rezultati.isEmpty()) {
             System.out.println("Nuk u gjet asnjë raportim aktiv.");
             return;
         }
-        for (Raportimi r : rezultati) {
-            System.out.println(r);
-        }
+        rezultati.forEach(System.out::println);
     }
 
     private void sugjero() {
         System.out.print("Kodi i raportimit: ");
         String kodi = lexuesi.nextLine();
-        ArrayList<Raportimi> perputhjet = sherbimi.sugjeroPerputhje(kodi);
+        List<Raportimi> perputhjet = sherbimi.sugjeroPerputhje(kodi);
         if (perputhjet.isEmpty()) {
             System.out.println("Nuk ka përputhje të së njëjtës kategori.");
             return;
         }
-        for (Raportimi r : perputhjet) {
-            System.out.println(r);
-        }
+        perputhjet.forEach(System.out::println);
     }
 
     private void dergo(Banori banori) {
@@ -119,8 +115,7 @@ public class KerkimiEkrani {
     }
 
     private void shfaq(Banori banori) {
-        ArrayList<KerkesaPerKthim> kerkesat = sherbimi.kerkesatEMia(banori);
-        for (KerkesaPerKthim k : kerkesat) {
+        for (KerkesaPerKthim k : sherbimi.kerkesatEMia(banori)) {
             System.out.println(k + " | " + k.getDeshmiaKthimit());
         }
     }
