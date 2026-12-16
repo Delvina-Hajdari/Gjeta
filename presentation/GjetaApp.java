@@ -37,14 +37,26 @@ public class GjetaApp {
             System.out.println("0. Dalje");
             System.out.print("Zgjedhja: ");
             String zgjedhja = lexuesi.nextLine().trim();
-            try {
+                try {
                 switch (zgjedhja) {
-                    case "1" -> regjistro(autentifikimi, lexuesi);
-                    case "2" -> hyr(autentifikimi, lexuesi);
-                    case "3" -> raportimiEkrani.hape(autentifikimi.aktual());
-                    case "4" -> kerkimiEkrani.hape(autentifikimi.aktual());
-                    case "0" -> vazhdo = false;
-                    default -> System.out.println("Zgjedhje e panjohur.");
+                    case "1":
+                        regjistro(autentifikimi, lexuesi);
+                        break;
+                    case "2":
+                        hyr(autentifikimi, lexuesi);
+                        break;
+                    case "3":
+                        raportimiEkrani.hape(autentifikimi.aktual());
+                        break;
+                    case "4":
+                        kerkimiEkrani.hape(autentifikimi.aktual());
+                        break;
+                    case "0":
+                        vazhdo = false;
+                        break;
+                    default:
+                        System.out.println("Zgjedhje e panjohur.");
+                        break;
                 }
             } catch (GabimGjeta gabimi) {
                 System.out.println("Gabim: " + gabimi.getMessage());
