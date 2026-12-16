@@ -1,5 +1,4 @@
 package presentation;
-
 import business.kerkimi.KerkimiService;
 import business.perbashket.GabimGjeta;
 import business.perbashket.Konfigurimi;
