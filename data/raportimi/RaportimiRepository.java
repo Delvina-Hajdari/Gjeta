@@ -3,11 +3,13 @@ import business.raportimi.Kategoria;
 import business.raportimi.Raportimi;
 import business.raportimi.Vendndodhja;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class RaportimiRepository {
-    private ArrayList<Raportimi> raportimet = new ArrayList<>();
-    private ArrayList<Kategoria> kategorite = new ArrayList<>();
-    private ArrayList<Vendndodhja> vendndodhjet = new ArrayList<>();
+    private List<Raportimi> raportimet = new ArrayList<>();
+    private List<Kategoria> kategorite = new ArrayList<>();
+    private List<Vendndodhja> vendndodhjet = new ArrayList<>();
     private int numeruesi = 1;
 
     public void ruajKategori(Kategoria kategoria) {
@@ -24,21 +26,21 @@ public class RaportimiRepository {
         raportimet.add(raportimi);
     }
 
-    public ArrayList<Raportimi> teGjitha() {
-        return new ArrayList<>(raportimet);
+    public List<Raportimi> teGjitha() {
+        return Collections.unmodifiableList(raportimet);
     }
 
-    public ArrayList<Kategoria> kategorite() {
-        return new ArrayList<>(kategorite);
+    public List<Kategoria> kategorite() {
+        return Collections.unmodifiableList(kategorite);
     }
 
-    public ArrayList<Vendndodhja> vendndodhjet() {
-        return new ArrayList<>(vendndodhjet);
+    public List<Vendndodhja> vendndodhjet() {
+        return Collections.unmodifiableList(vendndodhjet);
     }
 
     public Raportimi gjej(String kodi) {
         for (int i = 0; i < raportimet.size(); i++) {
-            if (raportimet.get(i).getKodi().equals(kodi)) {
+            if (raportimet.get(i).getKodi().equalsIgnoreCase(kodi)) {
                 return raportimet.get(i);
             }
         }
@@ -47,7 +49,7 @@ public class RaportimiRepository {
 
     public Kategoria gjejKategori(String emri) {
         for (int i = 0; i < kategorite.size(); i++) {
-            if (kategorite.get(i).getEmri().equals(emri)) {
+            if (kategorite.get(i).getEmri().equalsIgnoreCase(emri)) {
                 return kategorite.get(i);
             }
         }

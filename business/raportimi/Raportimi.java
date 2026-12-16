@@ -3,6 +3,7 @@ package business.raportimi;
 import business.perbashket.Banori;
 import business.perbashket.GabimGjeta;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public abstract class Raportimi {
@@ -90,7 +91,7 @@ public abstract class Raportimi {
     }
 
     public List<Fotografia> getFotografite() {
-        return new ArrayList<>(fotografite);
+        return Collections.unmodifiableList(fotografite);
     }
 
     @Override

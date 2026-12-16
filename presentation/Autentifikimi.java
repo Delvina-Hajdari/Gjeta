@@ -3,7 +3,7 @@ package presentation;
 import business.perbashket.Banori;
 import business.perbashket.GabimGjeta;
 import data.perbashket.BanoriRepository;
-import java.util.ArrayList;
+import java.util.List;
 
 public class Autentifikimi {
 
@@ -48,7 +48,7 @@ public class Autentifikimi {
         return banoriAktual;
     }
 
-    public ArrayList<Banori> banoret() {
-        return new ArrayList<>(repository.teGjithe());
+    public List<Banori> banoret() {
+        return repository.teGjithe();
     }
 }
