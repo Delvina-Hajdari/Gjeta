@@ -9,52 +9,54 @@ import business.raportimi.Raportimi;
 import business.raportimi.RaportimiFacade;
 import data.kerkimi.KerkesaRepository;
 import java.util.ArrayList;
+import java.util.List;
 
 public class KerkimiService {
 
-    private RaportimiFacade raportimiFacade;
-
-    private KerkesaRepository repository;
-
-    private ArrayList<StrategjiaKerkimit> strategjite = new ArrayList<>();
+    private final RaportimiFacade raportimiFacade;
+    private final KerkesaRepository repository;
+    private final List<StrategjiaKerkimit> strategjite;
 
     public KerkimiService(RaportimiFacade raportimiFacade, KerkesaRepository repository) {
         this.raportimiFacade = raportimiFacade;
         this.repository = repository;
-        strategjite.add(new KerkimSipasEmrit());
-        strategjite.add(new KerkimSipasKategorise());
-        strategjite.add(new KerkimSipasVendndodhjes());
+        this.strategjite = List.of(
+                new KerkimSipasEmrit(),
+                new KerkimSipasKategorise(),
+                new KerkimSipasVendndodhjes());
     }
 
-    public ArrayList<Raportimi> kerko(String emri, String kategoria, String vendndodhja, String lloji) {
+    public List<Raportimi> kerko(String emri, String kategoria, String vendndodhja, String lloji) {
         Kerkimi kerkimi = new Kerkimi(emri, kategoria, vendndodhja, lloji);
-        ArrayList<Raportimi> rezultati = new ArrayList<>();
+        List<Raportimi> rezultati = new ArrayList<>();
         for (Raportimi raportimi : raportimiFacade.kerkoTeGjitha()) {
-            if (raportimi.getGjendja() == GjendjaRaportimit.AKTIV && llojiPerputhet(raportimi, kerkimi.getLloji())
-                    && strategjitePerputhen(raportimi, kerkimi)) {
+            if (raportimi.getGjendja() != GjendjaRaportimit.AKTIV) {
+                continue;
+            }
+            if (!llojiPerputhet(raportimi, kerkimi.getLloji())) {
+                continue;
+            }
+            if (strategjitePerputhen(raportimi, kerkimi)) {
                 rezultati.add(raportimi);
             }
         }
         return rezultati;
     }
 
-    public ArrayList<Raportimi> sugjeroPerputhje(String kodiRaportimit) {
+    public List<Raportimi> sugjeroPerputhje(String kodiRaportimit) {
         Raportimi burimi = raportimiIGateshem(kodiRaportimit);
-        ArrayList<Raportimi> perputhjet = new ArrayList<>();
+        List<Raportimi> perputhjet = new ArrayList<>();
         for (Raportimi tjeter : raportimiFacade.kerkoTeGjitha()) {
-            boolean eshteIPaster = !tjeter.getKodi().equals(burimi.getKodi());
-            boolean eshteAktiv = tjeter.getGjendja() == GjendjaRaportimit.AKTIV;
-            boolean kategoriaInjejte = tjeter.getKategoria().getEmri().equals(burimi.getKategoria().getEmri());
-
-            boolean llojiTjeter = false;
-            if (burimi instanceof RaportimIHumbur && tjeter instanceof RaportimIGjetur) {
-                llojiTjeter = true;
+            if (tjeter.getKodi().equals(burimi.getKodi())) {
+                continue;
             }
-            if (burimi instanceof RaportimIGjetur && tjeter instanceof RaportimIHumbur) {
-                llojiTjeter = true;
+            if (tjeter.getGjendja() != GjendjaRaportimit.AKTIV) {
+                continue;
             }
-
-            if (eshteIPaster && eshteAktiv && llojiTjeter && kategoriaInjejte) {
+            if (tjeter.getClass() == burimi.getClass()) {
+                continue;
+            }
+            if (tjeter.getKategoria().getEmri().equalsIgnoreCase(burimi.getKategoria().getEmri())) {
                 perputhjet.add(tjeter);
             }
         }
@@ -65,7 +67,7 @@ public class KerkimiService {
         if (kerkuesi == null) {
             throw new GabimGjeta("Duhet të jeni të kyçur.");
         }
-        if (deshmia == null || deshmia.trim().equals("")) {
+        if (deshmia == null || deshmia.isBlank()) {
             throw new GabimGjeta("Dëshmia e kërkesës është e detyrueshme.");
         }
         Raportimi raportimi = raportimiIGateshem(kodiRaportimit);
@@ -82,9 +84,6 @@ public class KerkimiService {
 
     public void pranoKerkesen(Banori autoriIRaportimit, String kodiKerkeses) {
         KerkesaPerKthim kerkesa = kerkesaEAutoritetit(autoriIRaportimit, kodiKerkeses);
-        if (kerkesa.getRaportimi().getGjendja() != GjendjaRaportimit.AKTIV) {
-            throw new GabimGjeta("Raportimi nuk është aktiv.");
-        }
         kerkesa.setGjendja(GjendjaKerkeses.E_PRANUAR);
         raportimiFacade.mbyllRaportimin(kerkesa.getRaportimi().getKodi());
     }
@@ -94,8 +93,8 @@ public class KerkimiService {
         kerkesa.setGjendja(GjendjaKerkeses.E_REFUZUAR);
     }
 
-    public ArrayList<KerkesaPerKthim> kerkesatEMia(Banori banori) {
-        ArrayList<KerkesaPerKthim> lista = new ArrayList<>();
+    public List<KerkesaPerKthim> kerkesatEMia(Banori banori) {
+        List<KerkesaPerKthim> lista = new ArrayList<>();
         for (KerkesaPerKthim kerkesa : repository.teGjitha()) {
             boolean eshteKerkues = kerkesa.getKerkuesi().getKodi().equals(banori.getKodi());
             boolean eshteAutor = kerkesa.getRaportimi().getAutori().getKodi().equals(banori.getKodi());
@@ -116,7 +115,7 @@ public class KerkimiService {
     }
 
     private boolean llojiPerputhet(Raportimi raportimi, String lloji) {
-        if (lloji.equalsIgnoreCase("")) {
+        if (lloji.isBlank()) {
             return true;
         }
         if (lloji.equalsIgnoreCase("humbur")) {
@@ -140,7 +139,7 @@ public class KerkimiService {
         if (autori == null) {
             throw new GabimGjeta("Duhet të jeni të kyçur.");
         }
-        if (kodiKerkeses == null || kodiKerkeses.trim().equals("")) {
+        if (kodiKerkeses == null || kodiKerkeses.isBlank()) {
             throw new GabimGjeta("Kodi i kërkesës mungon.");
         }
         KerkesaPerKthim kerkesa = repository.gjej(kodiKerkeses.trim());
