@@ -4,7 +4,7 @@ import business.perbashket.GabimGjeta;
 import business.perbashket.Konfigurimi;
 import data.raportimi.RaportimiRepository;
 import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.List;
 
 public class RaportimiService implements RaportimiFacade {
     private final RaportimiRepository repository;
@@ -35,8 +35,7 @@ public class RaportimiService implements RaportimiFacade {
         return vendndodhja;
     }
 
-    public RaportimIHumbur krijoTeHumbur(Banori autori, String titulli, String pershkrimi,
-                                        String emriKategorise, String adresa, LocalDate dataHumbjes) {
+    public RaportimIHumbur krijoTeHumbur(Banori autori, String titulli, String pershkrimi,String emriKategorise, String adresa, LocalDate dataHumbjes) {
         RaportimIHumbur raportimi = new RaportimIHumbur( titulliIKontrolluar(titulli),tekstOpsional(pershkrimi),kategoriaEGateshme(emriKategorise),vendndodhjaEGateshme(adresa),autoriIKontrolluar(autori),dataEKontrolluar(dataHumbjes));
         repository.ruajRaportim(raportimi);
         return raportimi;
@@ -76,17 +75,17 @@ public class RaportimiService implements RaportimiFacade {
         raportimi.shtoFoto(new Fotografia(emriFotos.trim(), LocalDate.now()));
     }
 
-    public ArrayList<Kategoria> kategorite() {
-        return new ArrayList<>(repository.kategorite());
+    public List<Kategoria> kategorite() {
+        return repository.kategorite();
     }
 
-    public ArrayList<Vendndodhja> vendndodhjet() {
-        return new ArrayList<>(repository.vendndodhjet());
+    public List<Vendndodhja> vendndodhjet() {
+        return repository.vendndodhjet();
     }
 
     @Override
-    public ArrayList<Raportimi> kerkoTeGjitha() {
-        return new ArrayList<>(repository.teGjitha());
+    public List<Raportimi> kerkoTeGjitha() {
+        return repository.teGjitha();
     }
 
     @Override

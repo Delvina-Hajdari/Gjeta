@@ -1,5 +1,4 @@
 package presentation;
-
 import business.kerkimi.GjendjaKerkeses;
 import business.kerkimi.KerkesaPerKthim;
 import business.kerkimi.KerkimiService;
@@ -15,7 +14,7 @@ import data.kerkimi.KerkesaRepository;
 import data.perbashket.BanoriRepository;
 import data.raportimi.RaportimiRepository;
 import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.List;
 
 public class GjetaDemo {
 
@@ -33,17 +32,14 @@ public class GjetaDemo {
         raportimi.shtoVendndodhje("Parku i Arbërisë", "afër sheshit");
         raportimi.shtoVendndodhje("Rruga e shkollës", "para hyrjes");
 
-        RaportimIHumbur iHumbur = raportimi.krijoTeHumbur(delvina, "Çelësa banese", "tre çelësa në unazë", "Çelësa",
-                "Parku i Arbërisë", LocalDate.now().minusDays(1));
+        RaportimIHumbur iHumbur = raportimi.krijoTeHumbur(delvina, "Çelësa banese", "tre çelësa në unazë", "Çelësa","Parku i Arbërisë", LocalDate.now().minusDays(1));
         raportimi.bashkangjitFoto(delvina, iHumbur.getKodi(), "celesat.jpg");
-        RaportimIGjetur iGjetur = raportimi.krijoTeGjetur(aurora, "Çelësa me unazë", "të gjetur te stolia", "Çelësa",
-                "Parku i Arbërisë", LocalDate.now());
+        RaportimIGjetur iGjetur = raportimi.krijoTeGjetur(aurora, "Çelësa me unazë", "të gjetur te stolia", "Çelësa","Parku i Arbërisë", LocalDate.now());
 
-        ArrayList<Raportimi> sipasKategorise = kerkimi.kerko("", "Çelësa", "", "");
-        ArrayList<Raportimi> vetemTeHumbura = kerkimi.kerko("banese", "", "Parku", "humbur");
-        ArrayList<Raportimi> perputhjet = kerkimi.sugjeroPerputhje(iHumbur.getKodi());
-        KerkesaPerKthim kerkesa = kerkimi.dergoKerkese(delvina, iGjetur.getKodi(),
-                "Unaza ka tre çelësa dhe një varëse blu.");
+        List<Raportimi> sipasKategorise = kerkimi.kerko("", "Çelësa", "", "");
+        List<Raportimi> vetemTeHumbura = kerkimi.kerko("banese", "", "Parku", "humbur");
+        List<Raportimi> perputhjet = kerkimi.sugjeroPerputhje(iHumbur.getKodi());
+        KerkesaPerKthim kerkesa = kerkimi.dergoKerkese(delvina, iGjetur.getKodi(),"Unaza ka tre çelësa dhe një varëse blu.");
 
         duhet(sipasKategorise.size() == 2, "kërkimi sipas kategorisë");
         duhet(vetemTeHumbura.size() == 1, "filtri humbur dhe emri");
@@ -64,8 +60,7 @@ public class GjetaDemo {
         duhet(iGjetur.getGjendja() == GjendjaRaportimit.I_MBYLLUR, "fasada e mbyll raportimin");
         duhet(kerkimi.kerko("", "Çelësa", "", "gjetur").isEmpty(), "i mbylluri nuk del në kërkim");
 
-        duhet(iGjetur.getVendndodhja().getLagjia().equals(Konfigurimi.LAGJJA),
-                "vendndodhja mbetet në lagjen e caktuar");
+        duhet(iGjetur.getVendndodhja().getLagjia().equals(Konfigurimi.LAGJJA),"vendndodhja mbetet në lagjen e caktuar");
         try {
             raportimi.krijoTeHumbur(delvina, "  ", "pa emër", "Çelësa", "Parku i Arbërisë", LocalDate.now());
             duhet(false, "emri bosh nuk ruhet");
