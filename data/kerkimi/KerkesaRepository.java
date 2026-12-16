@@ -16,7 +16,7 @@ public class KerkesaRepository {
     }
 
     public List<KerkesaPerKthim> teGjitha() {
-        return kerkesat;
+        return Collections.unmodifiableList(kerkesat);
     }
 
     public KerkesaPerKthim gjej(String kodi) {
